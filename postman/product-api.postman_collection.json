@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Product API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Créer (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ordinateur Portable\",\n  \"description\": \"Laptop 15 pouces\",\n  \"price\": 1200.5,\n  \"quantity\": 10\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Créer sans nom (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 10,\n  \"quantity\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Quantité > 1000 (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/products",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ordinateur Portable\",\n  \"description\": \"Laptop 15 pouces\",\n  \"price\": 1200.5,\n  \"quantity\": 1001\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Lister",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/products",
+        "header": []
+      }
+    },
+    {
+      "name": "5. Par id",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/products/1",
+        "header": []
+      }
+    },
+    {
+      "name": "6. Inexistant (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/products/999",
+        "header": []
+      }
+    },
+    {
+      "name": "7. Recherche",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/products/search?name=ordi",
+        "header": []
+      }
+    },
+    {
+      "name": "8. Modifier",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:8080/api/products/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ordinateur Portable Pro\",\n  \"description\": \"Laptop 15 pouces\",\n  \"price\": 1300,\n  \"quantity\": 8\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Supprimer (204)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/products/1",
+        "header": []
+      }
+    }
+  ]
+}
